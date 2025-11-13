@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قواعد وتجهيزات Escape Room</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080808;--panel:#0f1111;--accent:#c62828;--muted:#bfbfbf}
+    *{box-sizing:border-box}
+    body{font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at center, #0b0b0b 0%, #050505 60%), linear-gradient(180deg,#070608,#000000);color:#eee;margin:0;padding:20px;}
+    .wrap{max-width:920px;margin:20px auto;padding:24px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 30px rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.03)}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:84px;height:84px;background:linear-gradient(135deg,var(--accent),#5b0b0b);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#111}
+    h1{margin:0;font-size:26px}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .danger{border-left:6px solid var(--accent)}
+
+    .section-title{font-weight:700;margin-bottom:8px;color:#fff}
+    ul{padding-inline-start:18px;margin:8px 0 12px;color:var(--muted)}
+    li{margin:8px 0}
+
+    .big{font-size:18px}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap}
+    button{background:#111;border:1px solid rgba(255,255,255,0.04);color:#fff;padding:10px 12px;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.06)}
+    button.warn{background:var(--accent);border:none}
+
+    pre{white-space:pre-wrap;background:#0b0b0b;padding:12px;border-radius:8px;color:#fff;border:1px solid rgba(255,255,255,0.02);font-size:15px}
+
+    .side{position:sticky;top:24px}
+    .badge{display:inline-block;padding:6px 8px;border-radius:6px;background:#111;color:var(--muted);font-size:13px}
+
+    .footer{margin-top:16px;color:var(--muted);font-size:13px}
+
+    /* spooky subtle animation */
+    .fog{position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;mix-blend-mode:screen;opacity:0.06;background-image:radial-gradient(circle at 10% 10%, rgba(255,255,255,0.09), transparent 20%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06), transparent 25%)}
+
+    /* responsive */
+    @media (max-width:920px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="fog"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">ER</div>
+      <div>
+        <h1>قواعد وتجهيزات Escape Room - غرفة الرعب</h1>
+        <p class="lead">نص يمكنك قراءته قبل بداية اللعبة: قوانين، تحذيرات، وإجراءات طوارئ جاهزة للطباعة والنسخ.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <div class="card">
+          <div class="section-title">نص ترحيبي مختصر (قُلها بصوتك قبل البداية)</div>
+          <pre id="welcomeText">يا جماعة أهلاً بيكم في تجربة الرعب اللي عندنا. اللعبة مدتها قصيرة لكن مركّزة، ومحتاجة تركيز وهدوء. هدفكم بسيط: تحلّوا اللغز وتلاقوا المفتاح للخروج.</pre>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button onclick="copyText('welcomeText')">نسخ النص</button>
+            <button onclick="speak('يا جماعة أهلاً بيكم في تجربة الرعب اللي عندنا. اللعبة مدتها قصيرة لكن مركّزة، ومحتاجة تركيز وهدوء. هدفكم بسيط: تحلّوا اللغز وتلاقوا المفتاح للخروج.')">تشغيل صوتي خفيف</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="section-title">القوانين الأساسية (قلها بوضوح)</div>
+          <pre id="rulesText">1. ممنوع الجري داخل المكان.
+2. ممنوع لمس أي ديكور أو أجهزة إلا لو اتقال لكم.
+3. لو احتجت توقف اللعبة فوراً: قل كلمة الأمان "STOP" أو ارفع كارت الطوارئ قدام الكاميرا.
+4. ممنوع استخدام القوة لفتح أي صندوق أو كسر أي شيء.
+5. المكان متراقب بالكاميرا لغايات السلامة فقط.</pre>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button onclick="copyText('rulesText')">نسخ القوانين</button>
+            <button onclick="printSection('rulesText')" class="ghost">طباعة</button>
+          </div>
+        </div>
+
+        <div class="card danger" style="margin-top:12px">
+          <div class="section-title">تحذيرات وسلامة (اقرأها بصوت واضح)</div>
+          <pre id="warnText">- يوجد ومضة ضوئية واحدة وصوت مفاجئ، لكننا نحرص ألا تكون مضرة.
+- لا تدخل التجربة لو عندك صرع حساس للضوء، مشاكل قلب، ربو حاد، أو نوبات هلع مزمنة.
+- لو حسيت دوخة أو تنميل أو ألم: قل "STOP" فوراً أو ارفع كارت الطوارئ.
+- مخرج الطوارئ موجود ومفتوح دوماً.</pre>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button onclick="copyText('warnText')">نسخ التحذيرات</button>
+            <button onclick="speak(document.getElementById('warnText').innerText)" class="ghost">تشغيل صوتي</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="section-title">إجراءات الطوارئ المختصرة (توضع بجانب الكاميرا)</div>
+          <pre id="emergencyText">1. لو أحدهم أغمى: اطلب مساعدة فورية، افتح النور، ارفع رجليه إن لم يكن هناك إصابة بالظهر.
+2. لو Panic Attack: اجلسه وادخله في تنفّس بطيء 4-4-4، وابقَ معه حتى يهدأ.
+3. لو جرح بسيط: اغسله بالماء وغطّه بشاش معقم.
+4. اتصل بالإسعاف لو فقد الوعي أو توقف التنفس.</pre>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button onclick="copyText('emergencyText')">نسخ إجراءات الطوارئ</button>
+            <button onclick="printSection('emergencyText')" class="ghost">طباعة للكاميرا</button>
+          </div>
+        </div>
+
+      </main>
+
+      <aside class="side">
+        <div class="card">
+          <div class="section-title">معلومات سريعة</div>
+          <div class="badge">كلمة الأمان: STOP</div>
+          <p style="color:var(--muted);margin-top:10px">اطبع كارت طوارئ واضح وضعه في مكان يسهل الوصول له داخل اللعبة.</p>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <button onclick="downloadPDF()">تحميل صفحة بصيغة PDF</button>
+            <button onclick="location.reload()" class="ghost">إعادة ضبط</button>
+            <button onclick="printPage()" class="warn">طباعة الصفحة للّصق على الباب</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="section-title">نص جاهز للطباعة - ورقة تحذير</div>
+          <pre id="notice">تحذير: التجربة تحتوي على مؤثرات ضوئية وصوتية. لا تدخل إذا كان لديك صرع أو أمراض قلبية أو ربو حاد. كلمة الأمان: STOP. مخرج الطوارئ موجود.</pre>
+          <div style="margin-top:8px;display:flex;gap:8px"><button onclick="copyText('notice')">نسخ التحذير</button><button onclick="printSection('notice')" class="ghost">طباعة</button></div>
+        </div>
+
+      </aside>
+    </div>
+
+    <div class="footer">نسخة مصممة خصيصًا لغرفة رعب صغيرة - احفظ السلامة أولًا. يمكنك تعديل النصوص وطباعتها.</div>
+  </div>
+
+  <script>
+    function copyText(id){
+      const t = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(t).then(()=>alert('تم نسخ النص'));}
+
+    function speak(text){
+      if(!('speechSynthesis' in window)){alert('الصوت غير متاح في المتصفح');return}
+      const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=0.95;u.pitch=0.95;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+    }
+
+    function printSection(id){
+      const content=document.getElementById(id).innerText;
+      const w=window.open('','_blank');w.document.write('<pre style="font-family: Cairo, Arial; direction: rtl; font-size:16px">'+content.replace(/</g,'&lt;')+'</pre>');w.document.close();w.print();
+    }
+
+    function printPage(){window.print();}
+
+    function downloadPDF(){
+      // simple fallback: trigger print as PDF via browser
+      printPage();
+    }
+  </script>
+</body>
+</html>
